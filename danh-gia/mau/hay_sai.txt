@@ -1,0 +1,60 @@
+gd_001_tam|Thuyền trưởng! Những kỵ sĩ trên con đường phía bắc. Tôi đếm được {0}.
+gd_002_hale|Bạn hay thù?
+gd_003_tam|Không thể nói. Họ không mang biểu ngữ.
+gd_004_hale|Vậy chúng ta coi họ là kẻ thù. Bạn đã đánh thức những người khác chưa?
+gd_005_tam|Tôi có.
+gd_006_pike|Cô ấy có. Với một xô nước.
+gd_007_tam|Bạn đã không thức dậy, Pike.
+gd_008_pike|Tôi đã thức! Tôi đang nghỉ ngơi đôi mắt của mình.
+gd_009_hale|Đủ rồi. Pike, lấy bức tường. Tam, ở lại với tôi.
+gd_010_ui|Giữ <sprite=3> để bảo vệ
+gd_011_ui|Lính gác: {0}%
+gd_012_oswin|Thuyền trưởng, nếu tôi có thể. Tất cả bọn họ đều không có vũ khí.
+gd_013_hale|Bạn có thể thấy điều đó từ đây sao, anh trai?
+gd_014_oswin|Mắt của ta đã cũ, hãy cẩn thận.
+gd_015_tam|Ông ấy đúng, thưa ngài. Hai người đang đi bộ.
+gd_016_hale|Hừm. Có thể là một trò lừa.
+gd_017_oswin|Đúng. Đó là một người đàn ông sắp chết.
+gd_018_hale|Bạn đã không thay đổi.
+gd_019_oswin|Và bạn đã không ngủ.
+gd_020_tam|Hai bạn có biết nhau không?
+gd_021_hale|Không.
+gd_022_oswin|Vâng.
+gd_023_ui|Phí cổng: {0} bạc
+gd_024_envoy|Bạn ở đó, trên tường! Hãy mở cánh cổng này nhân danh Công tước.
+gd_025_pike|Công tước có thể hôn tôi!
+gd_026_envoy|Tôi sẽ nhớ khuôn mặt của ngươi, bạn ạ.
+gd_027_pike|Tốt. Hãy nhớ cả tôi nữa.
+gd_028_hale|Pike. Hãy trật tự.
+gd_029_hale|Hãy nêu công việc của bạn, kỵ sĩ.
+gd_030_envoy|Chúng tôi mang theo một người đàn ông bị thương. Nếu anh ta chết trước cửa nhà bạn, bạn phải chịu trách nhiệm, Thuyền trưởng.
+gd_031_hale|Anh ấy có đang chết không, anh trai?
+gd_032_oswin|Ta sẽ biết ngay thôi.
+gd_033_tam|Hãy để em đi với anh ấy, Đội trưởng. Em có thể chạy nếu có sự cố.
+gd_034_hale|Cậu chưa đi.
+gd_035_tam|Nhưng tôi muốn đi.
+gd_036_hale|Ta đã nói không. Ta không thể mất ngươi.
+gd_037_pike|Tôi sẽ đi. Không ai khóc vì một lính đánh thuê.
+gd_038_tam|Tôi sẽ làm.
+gd_039_pike|...Đừng nói những điều như thế trước một trận chiến.
+gd_040_envoy|Chúng tôi đang đợi. Bạn không tin tưởng chúng tôi sao?
+gd_041_hale|Có.
+gd_042_envoy|Thật đáng tiếc. Vậy thì bạn không để lại cho ta sự lựa chọn nào.
+gd_043_ui|Kẻ thù bị phát hiện: {0}/{1}
+gd_044_ui|Không đủ tiền để trả phí
+gd_045_tam|Phòng thủ của cổng đã xuống!
+gd_046_hale|Giữ! Không ai thua cho đến khi tôi thả tay xuống.
+gd_047_ui|Lính gác bị hỏng
+gd_048_oswin|Người đàn ông trên cáng. Anh ấy đã di chuyển.
+gd_049_tam|Anh ấy vẫn ổn!
+gd_050_pike|Đã nói với bạn là nó bốc mùi. Những kẻ xấu.
+gd_051_hale|Bạn kể cho tôi nghe đi.
+gd_052_pike|Tôi đang đi!
+gd_053_envoy|Chúng ta chiếm cổng. Ba người các bạn ở lại với những con ngựa.
+gd_054_tam|Bạn có nghe thấy không, Thuyền trưởng? Anh ấy đang chia họ ra.
+gd_055_hale|Tôi đã nghe. Tai tốt, Tam.
+gd_056_tam|Tôi đã dạy ngài.
+gd_057_oswin|Nếu cả hai chết tối nay, tôi sẽ rất giận.
+gd_058_hale|Bạn cũng vậy, ông già.
+gd_059_ui|Khôi phục {0} sức khỏe trong %d giây
+gd_060_tam|Yên tĩnh... Đã kết thúc.

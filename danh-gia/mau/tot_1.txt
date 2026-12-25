@@ -1,0 +1,60 @@
+gd_001_tam|Đội trưởng! Có kỵ binh trên đường phía bắc. Tôi đếm được {0} người.
+gd_002_hale|Bạn hay thù?
+gd_003_tam|Không rõ. Họ không mang cờ hiệu.
+gd_004_hale|Vậy thì coi như thù. Cô gọi những người khác dậy chưa?
+gd_005_tam|Tôi gọi rồi.
+gd_006_pike|Gọi rồi. Bằng nguyên một xô nước chết tiệt.
+gd_007_tam|Tại anh có chịu dậy đâu, Pike.
+gd_008_pike|Tôi thức mà! Tôi chỉ nhắm mắt nghỉ thôi.
+gd_009_hale|Đủ rồi. Pike, lên tường thành. Tam, ở lại với tôi.
+gd_010_ui|Giữ <sprite=3> để đỡ đòn
+gd_011_ui|Đỡ đòn: {0}%
+gd_012_oswin|Đội trưởng, xin phép. Không phải ai trong số họ cũng mang vũ khí.
+gd_013_hale|Từ đây mà ông nhìn ra được sao, tu sĩ?
+gd_014_oswin|Mắt tôi già rồi chứ có mù đâu.
+gd_015_tam|Ông ấy nói đúng, thưa đội trưởng. Hai người đi bộ. Một người nằm trên cáng.
+gd_016_hale|Hừm. Có thể là bẫy.
+gd_017_oswin|Có thể. Mà cũng có thể là một người đang hấp hối.
+gd_018_hale|Ông chẳng thay đổi gì cả.
+gd_019_oswin|Còn đội trưởng thì chưa ngủ.
+gd_020_tam|Hai người quen nhau ạ?
+gd_021_hale|Không.
+gd_022_oswin|Có.
+gd_023_ui|Phí qua cổng: {0} bạc
+gd_024_envoy|Này, tên trên tường thành kia! Nhân danh Công tước, mở cổng ra.
+gd_025_pike|Công tước thì hôn đít ông đây này!
+gd_026_envoy|Ta sẽ nhớ mặt ngươi, đồ chó.
+gd_027_pike|Tốt. Nhớ luôn cả đôi giày của ta nữa.
+gd_028_hale|Pike. Câm miệng.
+gd_029_hale|Nói rõ mục đích đi, kỵ sĩ.
+gd_030_envoy|Bọn ta chở theo một người bị thương. Nếu hắn chết trước cửa nhà ngươi thì máu hắn là do ngươi, Đội trưởng—
+gd_031_hale|Anh ta sắp chết à, tu sĩ?
+gd_032_oswin|Phải chạm vào anh ta thì tôi mới biết.
+gd_033_tam|Cho tôi đi cùng ông ấy, đội trưởng. Có chuyện gì thì tôi chạy được.
+gd_034_hale|Cô không đi đâu hết.
+gd_035_tam|Nhưng—
+gd_036_hale|Tôi đã nói không. Tôi không thể mất cả cô nữa.
+gd_037_pike|Để tôi đi. Chẳng ai khóc cho một thằng lính đánh thuê cả.
+gd_038_tam|Tôi thì có.
+gd_039_pike|...Đừng nói mấy câu như thế trước khi đánh nhau.
+gd_040_envoy|Bọn ta đang chờ đây. Các ngươi không tin bọn ta sao?
+gd_041_hale|Không.
+gd_042_envoy|Tiếc thật. Vậy là ngươi không cho ta lựa chọn nào khác.
+gd_043_ui|Phát hiện kẻ địch: {0}/{1}
+gd_044_ui|Không đủ bạc để trả phí qua cổng
+gd_045_tam|Lính gác cổng gục rồi!
+gd_046_hale|Giữ vững! Tôi chưa hạ tay thì không ai được bắn.
+gd_047_ui|Bị phá thế đỡ
+gd_048_oswin|Người nằm trên cáng. Hắn vừa cử động.
+gd_049_tam|Hắn có bị thương gì đâu!
+gd_050_pike|Tôi đã bảo là có mùi mà. Lũ khốn kiếp.
+gd_051_hale|Cậu có bảo gì tôi đâu.
+gd_052_pike|Tôi đang định nói!
+gd_053_envoy|Bọn ta chiếm cổng. Ba tên kia ở lại trông ngựa.
+gd_054_tam|Đội trưởng nghe thấy không? Hắn đang chia quân.
+gd_055_hale|Tôi nghe rồi. Tai thính lắm, Tam.
+gd_056_tam|Đội trưởng dạy tôi mà.
+gd_057_oswin|Đêm nay mà một trong hai người chết thì tôi sẽ giận lắm đấy.
+gd_058_hale|Ông cũng vậy, ông già.
+gd_059_ui|Hồi {0}% máu trong %d giây
+gd_060_tam|Im ắng quá... Xong rồi à?

@@ -1,0 +1,60 @@
+gd_001_tam|Đội trưởng! Có người cưỡi ngựa trên đường bắc. Cháu đếm được {0}.
+gd_002_hale|Phe ta hay địch?
+gd_003_tam|Cháu chịu. Họ không giương cờ.
+gd_004_hale|Vậy cứ coi là địch. Cháu đánh thức mọi người chưa?
+gd_005_tam|Cháu đánh thức rồi.
+gd_006_pike|Đánh thức thật. Bằng cả xô nước, mẹ kiếp.
+gd_007_tam|Tại anh không chịu dậy chứ, Pike.
+gd_008_pike|Anh thức mà! Anh đang cho mắt nghỉ thôi.
+gd_009_hale|Thôi đủ rồi. Pike, ra giữ tường. Tam, đi với chú.
+gd_010_ui|Giữ <sprite=3> để thủ thế
+gd_011_ui|Thế thủ: {0}%
+gd_012_oswin|Đội trưởng, cho tôi nói một câu. Đâu phải tất cả bọn họ đều có vũ khí.
+gd_013_hale|Đứng đây mà thầy thấy được à?
+gd_014_oswin|Mắt tôi kém chứ không mù.
+gd_015_tam|Thầy ấy nói đúng đấy chú. Hai người đi bộ. Một người nằm cáng.
+gd_016_hale|Hừ. Không khéo là mưu.
+gd_017_oswin|Có khi thế. Có khi là một người sắp chết.
+gd_018_hale|Thầy vẫn y như xưa.
+gd_019_oswin|Còn đội trưởng vẫn chưa chợp mắt.
+gd_020_tam|Chú với thầy quen nhau ạ?
+gd_021_hale|Không.
+gd_022_oswin|Quen.
+gd_023_ui|Thuế qua cổng: {0} đồng bạc
+gd_024_envoy|Tên kia, trên tường ấy! Mở cổng, theo lệnh của Công tước.
+gd_025_pike|Công tước đến mà liếm đít tao!
+gd_026_envoy|Ta nhớ mặt ngươi rồi, đồ chó.
+gd_027_pike|Được. Nhớ luôn đôi ủng của tao.
+gd_028_hale|Pike. Im đi.
+gd_029_hale|Có việc gì thì nói, kỵ sĩ kia.
+gd_030_envoy|Bọn ta khiêng theo một người bị thương. Hắn mà chết trước cổng thì nợ máu tính cho ngươi, Đội trưởng...
+gd_031_hale|Người đó sắp chết à thầy?
+gd_032_oswin|Chưa chạm vào thì tôi chưa biết được.
+gd_033_tam|Cho cháu đi cùng thầy ấy, chú. Có biến thì cháu chạy được.
+gd_034_hale|Cháu không được đi.
+gd_035_tam|Nhưng mà...
+gd_036_hale|Chú nói không là không. Chú không thể mất thêm cháu.
+gd_037_pike|Để tôi đi. Có ai khóc thương lính đánh thuê đâu.
+gd_038_tam|Em khóc.
+gd_039_pike|...Đừng có nói kiểu đó trước khi đánh nhau.
+gd_040_envoy|Bọn ta đang đợi. Không tin bọn ta à?
+gd_041_hale|Không tin.
+gd_042_envoy|Đáng tiếc. Thế thì các ngươi ép ta rồi.
+gd_043_ui|Đã thấy địch: {0}/{1}
+gd_044_ui|Không đủ bạc đóng thuế qua cổng
+gd_045_tam|Người gác cổng bị hạ rồi!
+gd_046_hale|Khoan! Tôi chưa hạ tay thì cấm buông tên.
+gd_047_ui|Vỡ thế thủ
+gd_048_oswin|Người trên cáng. Hắn nhúc nhích.
+gd_049_tam|Hắn chẳng bị thương chút nào!
+gd_050_pike|Đã bảo là đáng ngờ mà. Lũ chó má.
+gd_051_hale|Cậu chẳng nói gì với tôi cả.
+gd_052_pike|Tôi đang tính nói!
+gd_053_envoy|Bọn ta lấy cổng. Ba đứa bay ở lại giữ ngựa.
+gd_054_tam|Chú nghe thấy không? Hắn đang chia quân ra.
+gd_055_hale|Nghe rồi. Tai thính đấy, Tam.
+gd_056_tam|Chú dạy cháu mà.
+gd_057_oswin|Đêm nay ai trong hai người mà chết thì tôi giận lắm.
+gd_058_hale|Thầy cũng thế đấy, ông già.
+gd_059_ui|Hồi {0}% máu trong %d giây
+gd_060_tam|Yên quá... Xong chưa ạ?
