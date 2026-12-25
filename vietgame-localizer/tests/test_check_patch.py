@@ -7,6 +7,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import time
 import unittest
 
 
@@ -128,6 +129,42 @@ class PatchTests(unittest.TestCase):
             self.assertEqual(self.run_check("a|" + source, "a|" + patch, "--tokens", "printf")[0], 0)
         self.assertEqual(self.run_check("a|50% text", "a|50 chữ", "--tokens", "printf")[0], 1)
         self.assertEqual(self.run_check("a|% d", "a|% s", "--tokens", "printf")[0], 1)
+
+    def test_percent_attached_to_a_value_is_literal(self):
+        for source, patch in (
+            ("a|Deals {0}% damage", "a|Gây {0}% sát thương"),
+            ("a|+{0:0.#}% speed", "a|+{0:0.#}% tốc độ"),
+            ("a|<b>{0}</b>% damage", "a|<b>{0}</b>% sát thương"),
+            ("a|10%-20% chance", "a|Tỷ lệ 10%-20%"),
+        ):
+            code, report = self.run_check(source, patch, "--tokens", "brace,printf,tags")
+            self.assertEqual((code, report["issues"]), (0, []), source)
+        code, report = self.run_check("a|Deals {0}% damage", "a|Gây {0} sát thương", "--tokens", "printf")
+        self.assertEqual(code, 1)
+        self.assert_issue(report, "token_mismatch")
+
+    def test_unreal_and_unity_rich_text(self):
+        for source, patch in (
+            ("a|Defeat the <Red>Boss</> now", "a|Hạ <Red>trùm</> ngay"),
+            ("a|Press <sprite=3> to jump", "a|Nhấn <sprite=3> để nhảy"),
+            ('a|<Red><sprite name="A"> Go</>', 'a|<Red><sprite name="A"> Đi</>'),
+            ("a|<sprite=1></sprite> Go", "a|<sprite=1></sprite> Đi"),
+        ):
+            code, report = self.run_check(source, patch, "--tokens", "tags")
+            self.assertEqual((code, report["issues"]), (0, []), source)
+        for patch, expected in (("a|Hạ trùm ngay", 1), ("a|Hạ <Red>trùm ngay", 2), ("a|Hạ trùm</> ngay", 2)):
+            code, _ = self.run_check("a|Defeat the <Red>Boss</> now", patch, "--tokens", "tags")
+            self.assertEqual(code, expected, patch)
+
+    def test_unicode_escape_hex_case_is_equivalent(self):
+        code, report = self.run_check(r"a|\uF129 Time", r"a|\uf129 Thời gian", "--tokens", "escapes")
+        self.assertEqual((code, report["issues"]), (0, []))
+
+    def test_pathological_text_finishes_quickly(self):
+        for text in ("%" + "0" * 50000, "<a" + " " * 50000 + "=>", "<" * 50000):
+            started = time.monotonic()
+            self.run_check("a|" + text, "a|" + text, "--tokens", "brace,printf,tags,escapes")
+            self.assertLess(time.monotonic() - started, 5, text[:4])
 
     def test_tags_multiset_and_nesting(self):
         source = 'a|<b><i>Hello</i></b><br/><color=#fff>Friend</color>'
