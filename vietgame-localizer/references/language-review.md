@@ -56,6 +56,18 @@ giới/tuổi đoán từ tên hoặc một dấu hiệu đơn lẻ. Thay đổi
 trong nguồn vẫn được giữ đúng thành phần và phạm vi. Khi user khóa cách gọi và nguồn mới
 tạo xung đột thật, nêu đúng xung đột, không tự xóa lựa chọn đã khóa.
 
+Trong cùng một câu nói với cùng một người, tự xưng và gọi phải khớp cặp. Đây là
+lỗi AI hay mắc khi dịch thoại game sang tiếng Việt:
+
+| Lệch | Khớp |
+|---|---|
+| Ta sẽ giúp bạn. | Ta sẽ giúp ngươi. / Tôi sẽ giúp anh. |
+| Tôi không tha cho ngươi! | Ta không tha cho ngươi! |
+| Ta tự do rồi! Tôi nợ anh lần này. | Tôi tự do rồi! Tôi nợ anh lần này. |
+
+Đổi cặp giữa câu chỉ đúng khi nhân vật thật sự quay sang người khác, ví dụ vừa
+thưa với chủ vừa chửi kẻ địch.
+
 Nếu chưa có quy ước, chọn theo nghĩa và giọng đã biết. Có thể dùng tên/chức
 danh nguồn đã cho, lược đại từ khi rõ hoặc chọn một cách nói có phạm vi; ghi
 là biên tập nếu cần tái dùng. Không mặc định tôi/bạn hay ta/ngươi cho mọi cặp.
@@ -72,6 +84,11 @@ Giữ trọng tâm đối lập. Khi nguồn nhấn người này chứ không p
 bản Việt phải giữ đối lập đó; lược chủ ngữ cho gọn có thể xóa chính điều đang
 sửa. Khi nhân vật cố lảng tránh, lời đáp không khớp câu hỏi có thể có chủ ý;
 không làm họ trả lời thẳng hoặc giải thích động cơ hộ họ.
+
+Giữ đúng độ thô và độ gắt của nguồn. Lời chửi dịch thành lời trách nhẹ là sai
+giọng, dù câu Việt nghe lịch sự hơn; chọn từ chửi cùng mức, không nặng thêm.
+Câu bị ngắt bằng gạch ngang hoặc ba chấm thì để người chơi cũng nghe thấy chỗ
+ngắt; không viết nốt phần nhân vật chưa nói.
 
 Mỉa mai, chơi chữ, ám chỉ và câu nhắc lại cần setup/phản ứng có căn cứ. Giữ
 hành động giao tiếp và mối nối trước; nếu không có cách Việt giữ mọi lớp,

@@ -52,6 +52,11 @@ có hiệu lực và dấu hiệu kết thúc; giữ cả quy ước cơ sở đ
 Không chỉ lưu “hiện dùng tôi/ngài” rồi làm mất người nghe và lý do đổi. Điểm
 kết thúc chưa rõ thì đánh dấu chưa rõ, không tự kéo biến thể sang mọi cảnh.
 
+Trong hai bảng sổ của STATE, mỗi chiều A→B một dòng với đúng từ tự xưng, từ gọi
+và từ không dùng; mỗi nghĩa của một thuật ngữ một dòng. Ghi “con / thầy, không
+dùng tôi” chứ không ghi “lễ phép”: mô tả chung dễ khiến lượt sau diễn quá tay
+hoặc mỗi lượt hiểu một kiểu.
+
 Khi lấy ví dụ nguồn–Việt để giữ giọng hoặc học cách gọi, lấy cả trạng thái ai
 đã chốt và điều kiện áp dụng. Có mâu thuẫn thì phân xử phạm vi/căn cứ trước;
 lượt mới hơn không tự đáng tin hơn. Cơ chế học cụ thể ở
