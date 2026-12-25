@@ -19,14 +19,17 @@ FAMILIES = ("brace", "printf", "tags", "escapes")
 BRACE = re.compile(r"\{(?:[A-Za-z_]\w*|[0-9]+)(?::[^{}\r\n,]+)?\}")
 PRINTF = re.compile(
     r"%%|%(?P<position>[1-9][0-9]*\$)?[-+#0 ']*"
-    r"(?:[0-9]+|\*(?:[1-9][0-9]*\$)?)?"
+    r"(?:[1-9][0-9]*|\*(?:[1-9][0-9]*\$)?)?"
     r"(?:\.(?:[0-9]+|\*(?:[1-9][0-9]*\$)?))?"
     r"(?:hh|ll|[hljztL])?[diuoxXfFeEgGaAcspn]"
 )
-TAG = re.compile(r"<(?P<close>/)?(?P<name>[A-Za-z][\w:.-]*)(?P<tail>[^<>\r\n]*)>")
+# "</>" is the Unreal rich-text shorthand that closes the nearest open tag.
+TAG = re.compile(r"</>|<(?P<close>/)?(?P<name>[A-Za-z][\w:.-]*)(?P<tail>[^<>\r\n]*)>")
 ATTRIBUTE = re.compile(r'''\s+[A-Za-z_][\w:.-]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?''')
 ESCAPE_SIMPLE = frozenset("abfnrtv0\\'\"?/")
 VOID = {"br", "hr", "img", "input", "meta", "link", "wbr", "area", "base", "col", "embed", "source", "track", "param"}
+# Unity/TextMeshPro tags that normally stand alone but may also be closed.
+OPTIONAL_CLOSE = {"sprite", "quad", "space", "pos", "page"}
 
 
 def add_issue(issues, code, kind="mismatch", **details):
@@ -94,13 +97,18 @@ def printf_tokens(text):
     cursor = 0
     while (start := text.find("%", cursor)) != -1:
         following = text[start + 1:start + 2]
-        # Natural percentages ("50% text", "50%.") are literal, not a space flag.
-        percentage = start > 0 and text[start - 1].isdigit() and (
+        # A percent sign attached to a value ("50% text", "{0}% damage",
+        # "<b>5</b>%.") is literal, not a printf space flag.
+        attached = start > 0 and (text[start - 1].isalnum() or text[start - 1] in "})]>")
+        percentage = attached and (
             not following or following.isspace() or following in ".,;:!?)]}"
         )
         match = None if percentage else PRINTF.match(text, start)
         if not match:
-            if not percentage and following and (following.isalnum() or following in "$*.+-#'"):
+            is_range = attached and following in "+-"  # "10%-20%"
+            if not percentage and not is_range and following and (
+                following.isalnum() or following in "$*.+-#'"
+            ):
                 raise ValueError("malformed or unrecognized printf-like token at character " + str(start))
             numbered["%"] += 1
             cursor = start + 1
@@ -139,7 +147,8 @@ def escape_tokens(text):
             cursor = start + 2 + width
         else:
             raise ValueError("unknown or trailing backslash escape at character " + str(start))
-        tokens[text[start:cursor]] += 1
+        token = text[start:cursor]
+        tokens[token.lower() if kind in ("u", "x") else token] += 1  # \uF129 equals \uf129.
     return tokens
 
 
@@ -149,10 +158,12 @@ def tag_tokens(text):
     if re.search(r"<(?:/?[A-Za-z]|[!?])", remainder):
         raise ValueError("malformed or unsupported tag syntax")
     for match in TAG.finditer(text):
-        name, tail = match.group("name"), match.group("tail")
-        closing = bool(match.group("close"))
+        name, tail = match.group("name"), match.group("tail") or ""
+        closing = bool(match.group("close")) or name is None
         if closing:
-            if tail.strip() or not stack or stack.pop() != name:
+            while stack and stack[-1] != name and stack[-1].lower() in OPTIONAL_CLOSE:
+                stack.pop()
+            if tail.strip() or not stack or (stack.pop() != name and name is not None):
                 raise ValueError("tags are not well nested")
         else:
             attributes = tail.rstrip()
@@ -163,13 +174,13 @@ def tag_tokens(text):
                 # Common rich-text shorthand such as <color=#fff>.
                 valid = re.fullmatch(r'''=(?:"[^"]*"|'[^']*'|[^\s"'=<>`/]+)''', attributes)
             else:
-                valid = not ATTRIBUTE.sub("", attributes).strip()
+                valid = not ATTRIBUTE.sub("", re.sub(r"\s+", " ", attributes)).strip()
             if not valid:
                 raise ValueError("unsupported tag attributes; embedded angle brackets are not parsed")
             if not self_closing and name.lower() not in VOID:
                 stack.append(name)
         tokens[match.group()] += 1
-    if stack:
+    if any(name.lower() not in OPTIONAL_CLOSE for name in stack):
         raise ValueError("unclosed tags")
     return tokens
 
@@ -178,19 +189,26 @@ TOKENIZERS = {"brace": brace_tokens, "printf": printf_tokens, "tags": tag_tokens
               "escapes": escape_tokens}
 
 
-def compare(source, patch, args, report):
+def compare(source, patch, args, report, held=()):
     issues = report["issues"]
-    missing = [key for key in source if key not in patch]
+    held = [key for key in held if key in source]
+    missing = [key for key in source if key not in patch and key not in held]
     extra = [key for key in patch if key not in source]
     if missing:
         add_issue(issues, "missing_keys", keys=missing)
     if extra:
         add_issue(issues, "extra_keys", keys=extra)
+    both = [key for key in held if key in patch]
+    if both:
+        add_issue(issues, "held_key_delivered", keys=both)
+    if args.state:
+        report["held_keys"] = held
     common_source = [key for key in source if key in patch]
     common_patch = [key for key in patch if key in source]
     if not args.allow_reorder and common_source != common_patch:
         add_issue(issues, "key_order")
-    report["counts"].update({"compared": len(common_source), "missing": len(missing), "extra": len(extra)})
+    report["counts"].update({"compared": len(common_source), "missing": len(missing), "extra": len(extra),
+                             **({"held": len(held)} if args.state else {})})
     for key in common_source:
         original, translated = source[key], patch[key]
         if original.strip() and not translated.strip():
@@ -229,6 +247,7 @@ def main(argv=None):
     parser.add_argument("--tokens", type=token_option, default=[], help="opt-in comma list: brace,printf,tags,escapes; default none")
     parser.add_argument("--literal", action="append", default=[], help="exact marker to count; repeat per marker")
     parser.add_argument("--hard-newlines", action="store_true", help="compare actual CR/LF newline sequence inside each text (JSONL)")
+    parser.add_argument("--state", help="STATE file; keys on its 'Key chưa chốt' line are reported as held, not missing")
     args = parser.parse_args(argv)
     if any(not marker for marker in args.literal):
         parser.error("--literal cannot be empty")
@@ -243,8 +262,15 @@ def main(argv=None):
     source = read_records(args.source, args.format, "source", report)
     patch = read_records(args.patch, args.format, "patch", report)
     report["counts"].update({"source": len(source), "patch": len(patch), "compared": 0})
+    held = []
+    if args.state:
+        from ledger import read_state  # Only this option needs the STATE reader.
+        try:
+            held = read_state(args.state)["hold"]
+        except (OSError, UnicodeError) as exc:
+            add_issue(report["issues"], "read_error", "invalid_input", side="state", detail=str(exc))
     if not report["issues"]:
-        compare(source, patch, args, report)
+        compare(source, patch, args, report, dict.fromkeys(held))
     invalid = any(issue["kind"] in ("invalid_input", "unsupported") for issue in report["issues"])
     code = 2 if invalid else (1 if report["issues"] else 0)
     report.update({"exit_code": code, "status": ("selected_checks_clear", "mismatch", "invalid_or_unsupported")[code]})
