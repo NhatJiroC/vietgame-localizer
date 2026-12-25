@@ -1,0 +1,9 @@
+Ghi chú kèm nguồn của game “Gác Đá” (đoạn thử tự viết, không lấy từ game nào).
+
+- Key có dạng gd_<số>_<người nói>; ui là chữ giao diện.
+- Hale: đội trưởng đồn, đàn ông lớn tuổi, ít lời.
+- Tam: trinh sát trẻ của đồn, con gái, theo Hale đã bốn năm.
+- Pike: lính đánh thuê của đồn, đàn ông, ăn nói thô, bạn lâu năm của Tam.
+- Oswin: tu sĩ già chữa bệnh ở đồn, đàn ông. “Brother” là cách gọi tu sĩ.
+- Envoy: sứ giả của Công tước, phe địch, kiêu ngạo, đứng ngoài cổng.
+- Bí mật tới chương 4 mới lộ: Hale là em ruột của Oswin. Người chơi chưa được biết ở đoạn này.

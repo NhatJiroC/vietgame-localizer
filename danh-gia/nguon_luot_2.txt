@@ -1,0 +1,30 @@
+gd_031_hale|Is he dying, Brother?
+gd_032_oswin|I won't know until I touch him.
+gd_033_tam|Let me go with him, Captain. I can run if it goes wrong.
+gd_034_hale|You're not going.
+gd_035_tam|But—
+gd_036_hale|I said no. I can't lose you as well.
+gd_037_pike|I'll go. Nobody cries over a sellsword.
+gd_038_tam|I would.
+gd_039_pike|...Don't say things like that before a fight.
+gd_040_envoy|We are waiting. Don't you trust us?
+gd_041_hale|No.
+gd_042_envoy|A pity. Then you leave me no choice.
+gd_043_ui|Enemies spotted: {0}/{1}
+gd_044_ui|Not enough silver to pay the toll
+gd_045_tam|The gate guard's down!
+gd_046_hale|Hold! Nobody looses until I drop my hand.
+gd_047_ui|Guard broken
+gd_048_oswin|The man on the stretcher. He moved.
+gd_049_tam|He's not wounded at all!
+gd_050_pike|Told you it stank. Damn bastards.
+gd_051_hale|You told me nothing.
+gd_052_pike|I was going to!
+gd_053_envoy|We take the gate. You three stay with the horses.
+gd_054_tam|Did you hear that, Captain? He's splitting them up.
+gd_055_hale|I heard. Good ears, Tam.
+gd_056_tam|You taught me.
+gd_057_oswin|If either of you dies tonight, I will be very cross.
+gd_058_hale|Same to you, old man.
+gd_059_ui|Restores {0}% health over %d seconds
+gd_060_tam|It's quiet... Is it over?

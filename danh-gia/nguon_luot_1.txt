@@ -1,0 +1,30 @@
+gd_001_tam|Captain! Riders on the north road. I counted {0}.
+gd_002_hale|Friend or foe?
+gd_003_tam|Can't tell. They carry no banner.
+gd_004_hale|Then we treat them as foes. Have you woken the others?
+gd_005_tam|I have.
+gd_006_pike|She has. With a damn bucket of water.
+gd_007_tam|You weren't getting up, Pike.
+gd_008_pike|I was awake! I was resting my eyes.
+gd_009_hale|Enough. Pike, take the wall. Tam, stay with me.
+gd_010_ui|Hold <sprite=3> to guard
+gd_011_ui|Guard: {0}%
+gd_012_oswin|Captain, if I may. Not all of them are armed.
+gd_013_hale|You can see that from here, Brother?
+gd_014_oswin|My eyes are old, not blind.
+gd_015_tam|He's right, sir. Two are walking. One is on a stretcher.
+gd_016_hale|Hm. Could be a trick.
+gd_017_oswin|Could be. Or it could be a dying man.
+gd_018_hale|You haven't changed.
+gd_019_oswin|And you haven't slept.
+gd_020_tam|Do you two know each other?
+gd_021_hale|No.
+gd_022_oswin|Yes.
+gd_023_ui|Gate toll: {0} silver
+gd_024_envoy|You there, on the wall! Open this gate in the name of the Duke.
+gd_025_pike|The Duke can kiss my arse!
+gd_026_envoy|I will remember your face, dog.
+gd_027_pike|Good. Remember my boots, too.
+gd_028_hale|Pike. Shut up.
+gd_029_hale|State your business, rider.
+gd_030_envoy|We carry a wounded man. If he dies at your door, his blood is on you, Captain—
