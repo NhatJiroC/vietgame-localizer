@@ -1,4 +1,4 @@
-# STATE — v9.2
+# STATE — v9.3
 
 AI điền từ dữ liệu thực sự đọc được; bỏ trường không áp dụng. Đây là snapshot
 hiện hành, không phải lời chứng nhận chất lượng. Không bắt user tự điền.
@@ -10,7 +10,8 @@ hiện hành, không phải lời chứng nhận chất lượng. Không bắt u
 - Nguồn/phiên bản đọc được; phần chỉ lập chỉ mục hoặc chưa có: …
 - Quy mô đã yêu cầu mỗi lượt: … record/key.
 - Patch hiện hành + tập key trong file thật + số câu thực tế: …
-- Phạm vi dự kiến lượt này; key đã giao; key chưa chốt/lý do: …
+- Phạm vi dự kiến lượt này; key đã giao: …
+- Key chưa chốt: `…` (lý do từng key ở phần Vấn đề mở)
 - Kiểm đối chiếu ba tập trên; nguồn/patch có thay đổi từ lượt trước: …
 - Kiểm kỹ thuật đã chạy trên bản nào, loại kiểm, phần chưa hỗ trợ: …
 - Đã tạo file thật / chỉ xuất nội dung để lưu: …
@@ -26,7 +27,25 @@ hiện hành, không phải lời chứng nhận chất lượng. Không bắt u
 
 Gỡ việc đã khép ở đây; giữ quyết định còn dùng trong sổ lâu dài.
 
-## Sổ lâu dài và chỉ mục
+## Sổ xưng hô
+
+Ghi đúng từ sẽ dùng, không ghi mô tả chung như “kính trọng”, “cổ trang”. Giữ
+nguyên tên cột ở hai bảng này để script đọc được; nhiều lựa chọn thì cách nhau
+bằng dấu `/`.
+
+| ID | Chiều | Tự xưng | Gọi | Không dùng | Phạm vi, căn cứ |
+|---|---|---|---|---|---|
+| X1 | … → … | … | … | … | … |
+
+## Sổ thuật ngữ
+
+Một chữ nguồn có nhiều nghĩa thì mỗi nghĩa một dòng.
+
+| Nguồn | Nghĩa | Bản Việt | Không dùng | Phạm vi, căn cứ |
+|---|---|---|---|---|
+| … | … | … | … | … |
+
+## Sổ lâu dài khác và chỉ mục
 
 Sổ nhỏ giữ đủ tại đây. Sổ lớn trỏ tới file kho đã lưu/mở lại được, có phiên bản
 và vị trí mục. Không xóa nhân vật/quy ước chỉ vì họ tạm vắng.
@@ -36,7 +55,7 @@ và vị trí mục. Không xóa nhân vật/quy ước chỉ vì họ tạm v�
 | … | … |
 
 Mỗi mục cần dùng lại giữ gọn:
-- ID; loại: cách gọi / thuật ngữ / giọng / bài học từ bản sửa / sự thật / niềm tin của ai / câu hỏi.
+- ID; loại: giọng / bài học từ bản sửa / sự thật / niềm tin của ai / câu hỏi.
 - Nội dung; trạng thái: có căn cứ / biên tập / giả thuyết / xung đột / bị thay.
 - Phạm vi cảnh/nhánh, A→B khi là xưng hô; thời điểm hiệu lực nếu biết.
 - Căn cứ exact key/nguồn hoặc quyết định user; giới hạn chưa được kết luận.
