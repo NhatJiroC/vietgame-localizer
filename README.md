@@ -13,31 +13,45 @@
 
 *Câu gốc không đổi. Người nghe đổi thì tiếng Việt phải đổi theo.*
 
-[Cài đặt](#cài-đặt) · [Bắt đầu dịch](#bắt-đầu-dịch) · [Kiểm bản dịch](#kiểm-bản-dịch) · [Giới hạn](#giới-hạn)
+<a href="#cài-đặt"><picture><source media="(prefers-color-scheme: dark)" srcset="hinh/nut-cai-dat-toi.png"><img src="hinh/nut-cai-dat-sang.png" width="100" alt="Cài đặt"></picture></a>
+<a href="#bắt-đầu-dịch"><picture><source media="(prefers-color-scheme: dark)" srcset="hinh/nut-bat-dau-toi.png"><img src="hinh/nut-bat-dau-sang.png" width="140" alt="Bắt đầu dịch"></picture></a>
+<a href="#kiểm-bản-dịch"><picture><source media="(prefers-color-scheme: dark)" srcset="hinh/nut-kiem-toi.png"><img src="hinh/nut-kiem-sang.png" width="152" alt="Kiểm bản dịch"></picture></a>
+<a href="vi-du"><picture><source media="(prefers-color-scheme: dark)" srcset="hinh/nut-vi-du-toi.png"><img src="hinh/nut-vi-du-sang.png" width="116" alt="Xem ví dụ"></picture></a>
 
 </div>
 
 ## Skill giúp gì?
 
-| Chỗ hay sai | Skill hướng dẫn AI |
-|---|---|
-| **Xưng hô** | Ghi riêng từng chiều A → B. Có người chen ngang rồi quay lại thì dùng lại đúng cách gọi cũ. |
-| **Câu lược, câu mơ hồ** | Tìm lại câu trước để biết ai làm, ai nhận. Chưa đủ căn cứ thì để riêng, không đoán. |
-| **Tình tiết chưa lộ** | Đọc trước để hiểu, nhưng không tiết lộ sớm và không lẫn nhánh truyện. |
-| **Thuật ngữ** | Giữ theo nghĩa. `charge` có thể là xung phong, nạp điện hoặc khoản phí. |
-| **Câu bạn đã sửa** | Học từ bản bạn chốt và chỉ áp dụng trong đúng phạm vi. |
-| **Lượt dài** | Dịch từng nhóm 20–40 câu và đếm key sau mỗi nhóm, để cuối lượt không sót hay lệch dòng. |
-| **Mã trong câu** | Giữ nguyên key, placeholder, tag và escape. |
+AI hay dịch từng câu như thể chúng không liên quan tới nhau. Skill dặn nó nhớ ai đang nói với ai, từ câu trước sang câu sau.
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="hinh/truoc-toi.png"><img src="hinh/truoc-sang.png" width="328" alt="Dịch rời từng câu: học trò nói Con về rồi, sư phụ. Lính gác chen vào. Học trò nói tiếp: Tôi không bỏ ông đâu."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="hinh/sau-toi.png"><img src="hinh/sau-sang.png" width="328" alt="Nhớ ai đang nói với ai: học trò nói Con về rồi, sư phụ. Lính gác chen vào. Học trò nói tiếp: Con không bỏ sư phụ đâu."></picture>
+<br>
+<sub>Ví dụ minh họa, câu gốc cuối là “I'm not leaving you.”</sub>
+</p>
+
+Sáu việc skill dặn AI làm ở mỗi lượt:
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="hinh/the-xung-ho-toi.png"><img src="hinh/the-xung-ho-sang.png" width="328" alt="Xưng hô: nhớ ai gọi ai thế nào, kể cả khi có người chen ngang."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="hinh/the-mo-ho-toi.png"><img src="hinh/the-mo-ho-sang.png" width="328" alt="Câu mơ hồ: tra câu trước để biết ai làm. Chưa rõ thì không đoán."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="hinh/the-bi-mat-toi.png"><img src="hinh/the-bi-mat-sang.png" width="328" alt="Tình tiết ẩn: biết trước bí mật để dịch đúng, nhưng không lộ sớm."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="hinh/the-thuat-ngu-toi.png"><img src="hinh/the-thuat-ngu-sang.png" width="328" alt="Thuật ngữ: charge là xung phong, nạp hay phí, tùy theo cảnh."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="hinh/the-ban-sua-toi.png"><img src="hinh/the-ban-sua-sang.png" width="328" alt="Câu bạn đã sửa: học từ câu bạn chốt, chỉ dùng lại khi đúng hoàn cảnh."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="hinh/the-ma-toi.png"><img src="hinh/the-ma-sang.png" width="328" alt="Mã trong câu: giữ nguyên key, {player}, tag và ký hiệu xuống dòng."></picture>
+</p>
 
 ## Dịch theo lượt, lưu như lưu game
 
 <p align="center">
-<img src="hinh/luot-dich.png" width="720" alt="Lượt 1 dịch key 1 đến 1.000, giao PATCH và STATE r1. Lượt 2 dịch key 1.001 đến 2.000, giao PATCH và STATE r2. Lượt 3 chỉ cần gõ tiếp, AI nạp STATE r2 rồi dịch tiếp.">
+<picture><source media="(prefers-color-scheme: dark)" srcset="hinh/luot-dich-toi.png"><img src="hinh/luot-dich.png" width="720" alt="Lượt 1 dịch key 1 đến 1.000, giao PATCH và STATE r1. Lượt 2 dịch key 1.001 đến 2.000, giao PATCH và STATE r2. Lượt 3 chỉ cần gõ tiếp, AI nạp STATE r2 rồi dịch tiếp."></picture>
 </p>
 
 - **PATCH** là bản dịch của lượt đó, đúng định dạng nguồn.
 - **STATE** là bản lưu: đã dịch tới đâu, ai gọi ai thế nào, câu nào còn cần làm rõ.
 - Sửa lại câu đã giao thì AI ghi riêng vào **CORRECTION**, không âm thầm đổi bản cũ.
+- Lượt dài được chia thành **nhóm 20–40 câu** và đếm key sau mỗi nhóm, để cuối lượt không sót hay lệch dòng.
 
 Xem [ví dụ hai lượt dịch](vi-du): 24 câu nguồn, hai PATCH và hai STATE.
 
@@ -102,15 +116,24 @@ Quy ước xưng hô/thuật ngữ đã chốt: [nếu có].
 
 ## Kiểm bản dịch
 
-Ba script Python đi kèm, không sửa tệp nguồn hay bản dịch của bạn. AI chạy được lệnh, như Codex, được hướng dẫn tự dùng. Bạn cũng tự chạy được, cần Python 3.10 trở lên.
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="hinh/soat-cau-toi.gif"><img src="hinh/soat-cau-sang.gif" width="720" alt="Đèn lồng soi từng câu dịch. Theo sát ta: ổn. Ta sẽ giúp bạn: lệch xưng hô. Hắn an toàn rồi: sót một câu. Gây 3 sát thương trong khi nguồn ghi 6: sai con số."></picture>
+</p>
 
-| Script | Khi nào | Làm gì |
-|---|---|---|
-| `prepare_turn.py` | Trước khi dịch | Cắt đúng phần nguồn của lượt, gom sẵn xưng hô, thuật ngữ và câu giống đã dịch |
-| `check_patch.py` | Sau khi dịch | Báo **lỗi kỹ thuật**: thiếu key, sai thứ tự, mất placeholder, hỏng tag |
-| `flag_lines.py` | Sau khi dịch | Nêu **câu đáng ngờ**: lệch xưng hô, bỏ sót câu, lệch dòng, sai số |
+Ba script Python đi kèm, không sửa tệp nguồn hay bản dịch của bạn:
 
-Cách dùng từng script nằm ở [trang hướng dẫn](vietgame-localizer/references/scripts.md).
+- **Trước khi dịch**, `prepare_turn.py` cắt đúng phần nguồn của lượt, gom sẵn xưng hô, thuật ngữ và câu giống đã dịch.
+- **Dịch xong**, `check_patch.py` báo lỗi kỹ thuật: thiếu key, sai thứ tự, mất placeholder, hỏng tag.
+- **Khi soát lại**, `flag_lines.py` nêu câu đáng ngờ như trong hình: lệch xưng hô, sót câu, lệch dòng, sai số.
+
+Câu đáng ngờ là câu hỏi chứ không phải lỗi, nên cần đối chiếu nguồn trước khi sửa. Thử trên 25.483 câu dịch thật của năm game mã mở, script nêu khoảng 0,8% số câu, trong đó có cả câu bị bỏ sót và sai con số thật. Cách đo nằm ở [trang đánh giá](vietgame-localizer/references/evaluation.md).
+
+AI chạy được lệnh, như Codex, được hướng dẫn tự dùng ba script này. Bạn cũng tự chạy được, cần Python 3.10 trở lên; cách dùng nằm ở [trang hướng dẫn](vietgame-localizer/references/scripts.md).
+
+<details>
+<summary><b>Xem lệnh và kết quả mẫu</b></summary>
+
+<br>
 
 ### Lỗi kỹ thuật
 
@@ -164,7 +187,7 @@ python -B -X utf8 scripts/flag_lines.py --source NGUON.txt --patch PATCH.txt --f
       Việt   Chúng tôi nghe rồi.
 ```
 
-Đây là câu hỏi chứ không phải lỗi, nên cần đối chiếu nguồn trước khi sửa. Thử trên 25.483 câu dịch thật của năm game mã mở, script nêu khoảng 0,8% số câu, trong đó có cả câu bị bỏ sót và sai con số thật. Cách đo nằm ở [trang đánh giá](vietgame-localizer/references/evaluation.md).
+</details>
 
 ## Giới hạn
 
@@ -174,19 +197,21 @@ python -B -X utf8 scripts/flag_lines.py --source NGUON.txt --patch PATCH.txt --f
 
 ## Tìm hiểu thêm
 
-| Tài liệu | Nội dung |
-|---|---|
-| [SKILL.md](vietgame-localizer/SKILL.md) | Điểm vào của skill |
-| [Luật lõi](vietgame-localizer/references/core-rules.md) | Một trang, 12 điều AI phải nhớ ở mỗi lượt |
-| [Quy trình dịch](vietgame-localizer/references/chat-workflow.md) | Từ khôi phục STATE tới giao bản dịch |
-| [Phân xử nghĩa và câu Việt](vietgame-localizer/references/language-review.md) | Xưng hô, câu mơ hồ, giọng nhân vật |
-| [Ngữ cảnh và trạng thái](vietgame-localizer/references/context-and-state.md) | Nối lượt, nguồn thay đổi, sổ lớn |
-| [Học từ bản sửa](vietgame-localizer/references/learning-from-edits.md) | Dùng lại câu bạn đã chốt |
-| [Kiểm kỹ thuật](vietgame-localizer/references/technical-checks.md) | Placeholder, tag, escape, ICU |
-| [Script](vietgame-localizer/references/scripts.md) | Cách chạy và đọc kết quả ba script |
-| [Căn cứ thiết kế](vietgame-localizer/references/research.md) | Nghiên cứu và dự án mã mở đã tham khảo |
-| [Đánh giá](vietgame-localizer/references/evaluation.md) | Số đo của script, cách kiểm khi sửa skill |
-| [Bộ đo](danh-gia) | So cùng một AI khi có và không có skill |
+**Cách skill dịch**
+
+- [Luật lõi](vietgame-localizer/references/core-rules.md): một trang, 12 điều AI phải nhớ ở mỗi lượt
+- [Quy trình dịch](vietgame-localizer/references/chat-workflow.md): từ khôi phục STATE tới giao bản dịch
+- [Phân xử nghĩa và câu Việt](vietgame-localizer/references/language-review.md): xưng hô, câu mơ hồ, giọng nhân vật
+- [Ngữ cảnh và trạng thái](vietgame-localizer/references/context-and-state.md): nối lượt, nguồn thay đổi, sổ lớn
+- [Học từ bản sửa](vietgame-localizer/references/learning-from-edits.md): dùng lại câu bạn đã chốt
+
+**Kiểm và đo**
+
+- [Script](vietgame-localizer/references/scripts.md): cách chạy và đọc kết quả
+- [Kiểm kỹ thuật](vietgame-localizer/references/technical-checks.md): placeholder, tag, escape, ICU
+- [Đánh giá](vietgame-localizer/references/evaluation.md): số đo của script, cách kiểm khi sửa skill
+- [Bộ đo](danh-gia): so cùng một AI khi có và không có skill
+- [Căn cứ thiết kế](vietgame-localizer/references/research.md): nghiên cứu và dự án mã mở đã tham khảo
 
 <details>
 <summary>Dành cho người muốn sửa skill</summary>
