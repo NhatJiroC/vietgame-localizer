@@ -1,0 +1,12 @@
+ch1_013_mira|Con không bỏ thầy đâu.
+ch1_014_vael|“Chưa có lệnh của tôi thì đừng.” Hai người không ai nghe tôi nói à?
+ch1_015_orsen|Chúng tôi nghe rồi. Chúng tôi không đồng ý.
+ch1_016_mira|Ý ông ấy là không, đội trưởng.
+ch1_017_vael|Ông nói chuyện giống một người tôi từng quen.
+ch1_018_orsen|Dòng sông khiến ai nói nghe cũng giống nhau.
+ch1_019_vael|...Xung phong!
+ch1_020_ui|Gây {0}% sát thương lên <Red>bọn cướp</> trong phạm vi %d m
+ch1_021_ui|Nạp đầy trong {0:0.0} giây
+ch1_022_mira|Thầy thắp đèn ạ?
+ch1_023_orsen|Con thắp đấy.
+ch1_024_mira|Đúng là con thắp rồi, thầy nhỉ?

@@ -1,0 +1,12 @@
+ch1_001_orsen|{player}, mang đèn lại đây. Chuông đã reo <Red>hai lần</>.
+ch1_002_mira|Vâng ạ. Con có nên gọi đội trưởng dậy không?
+ch1_003_orsen|Ta gọi rồi.
+ch1_004_vael|Cô kia. Ai ra lệnh rung chuông?
+ch1_005_mira|Không phải tôi. Là ông ấy.
+ch1_006_orsen|Để con bé yên, đội trưởng. Nó chỉ cầm đèn thôi.
+ch1_007_mira|Thầy ơi, chúng ở bến đông rồi!
+ch1_008_vael|Vậy thì giữ lấy bến. Chưa có lệnh của tôi thì đừng xung phong.
+ch1_009_ui|Dầu đèn: {0}%
+ch1_010_ui|Nhấn <sprite=3> để nạp đèn
+ch1_011_ui|Phí qua đò: %d xu
+ch1_012_orsen|Đứng sau ta.

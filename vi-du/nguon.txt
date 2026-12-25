@@ -1,0 +1,24 @@
+ch1_001_orsen|{player}, bring the lantern. The bell rang <Red>twice</>.
+ch1_002_mira|I will. Should I wake the captain?
+ch1_003_orsen|I did.
+ch1_004_vael|You there. Who gave the order to ring it?
+ch1_005_mira|Not me. Him.
+ch1_006_orsen|Let her be, Captain. She only carries the light.
+ch1_007_mira|Master, they're at the east pier!
+ch1_008_vael|Then hold the pier. Don't charge until I say so.
+ch1_009_ui|Lantern oil: {0}%
+ch1_010_ui|Press <sprite=3> to charge the lantern
+ch1_011_ui|Ferry charge: %d coins
+ch1_012_orsen|Stay behind me.
+ch1_013_mira|I'm not leaving you.
+ch1_014_vael|"Not until I say so." Did neither of you hear me?
+ch1_015_orsen|We heard you. We did not agree.
+ch1_016_mira|He means no, Captain.
+ch1_017_vael|You speak like someone I used to know.
+ch1_018_orsen|The river makes us all sound alike.
+ch1_019_vael|...Charge!
+ch1_020_ui|Deals {0}% damage to <Red>raiders</> within %d m
+ch1_021_ui|Fully charged in {0:0.0}s
+ch1_022_mira|Did you light it?
+ch1_023_orsen|You did.
+ch1_024_mira|I did, didn't I?
