@@ -1,44 +1,86 @@
+<div align="center">
+
 # VietGame Localizer
 
-**Skill Việt hóa game bằng AI, chú trọng ngữ cảnh, xưng hô và tiến độ qua nhiều lượt dịch.**
+**Skill Việt hóa game bằng AI: theo dõi ai nói với ai, giữ xưng hô và dịch tiếp được qua nhiều lượt chat.**
 
-Vietnamese game localization skill for AI agents, with context-aware forms of address,
-scoped terminology, and resumable translation through PATCH + STATE.
+*Vietnamese game localization skill for AI agents: context-aware forms of address, scoped terminology and resumable translation through PATCH + STATE.*
 
-**Phiên bản: 9.2 · [MIT License](LICENSE)**
+[![Phiên bản 9.2](https://img.shields.io/badge/phi%C3%AAn_b%E1%BA%A3n-9.2-4f7f8c)](vietgame-localizer/SKILL.md)
+[![Giấy phép MIT](https://img.shields.io/badge/gi%E1%BA%A5y_ph%C3%A9p-MIT-b5853f)](LICENSE)
+
+<img src="hinh/dau-trang.gif" width="720" alt="Câu gốc I will protect you giữ nguyên. Nói với em gái: Anh sẽ bảo vệ em. Nói với nhà vua: Thần sẽ bảo vệ bệ hạ. Nói với sư phụ: Con sẽ bảo vệ sư phụ. Nói với bạn thân: Tớ sẽ bảo vệ cậu.">
+
+*Câu gốc không đổi. Người nghe đổi thì tiếng Việt phải đổi theo.*
+
+[Cài đặt](#cài-đặt) · [Bắt đầu dịch](#bắt-đầu-dịch) · [Kiểm lỗi kỹ thuật](#kiểm-lỗi-kỹ-thuật) · [Giới hạn](#giới-hạn)
+
+</div>
 
 ## Skill giúp gì?
 
-- Theo dõi ai nói với ai và cách xưng hô theo từng chiều; giữ quy ước khi nhân vật quay lại sau câu chen ngang.
-- Phân biệt vai hành động, lời trích, nhánh truyện và thông tin chưa được tiết lộ.
-- Giữ thuật ngữ theo khái niệm và ngữ cảnh; học từ bản sửa đã được người dùng chốt trong đúng phạm vi.
-- Giao bản dịch dạng **PATCH** cùng **STATE** ghi tiến độ, quy ước và điểm còn cần làm rõ.
-- Kiểm key, placeholder, tag và escape bằng helper Python tùy chọn.
+| Chỗ hay sai | Skill hướng dẫn AI |
+|---|---|
+| **Xưng hô** | Ghi riêng từng chiều A → B. Có người chen ngang rồi quay lại thì dùng lại đúng cách gọi cũ. |
+| **Câu lược, câu mơ hồ** | Tìm lại câu trước để biết ai làm, ai nhận. Chưa đủ căn cứ thì để riêng, không đoán. |
+| **Tình tiết chưa lộ** | Đọc trước để hiểu, nhưng không tiết lộ sớm và không lẫn nhánh truyện. |
+| **Thuật ngữ** | Giữ theo nghĩa. `charge` có thể là xung phong, nạp điện hoặc khoản phí. |
+| **Câu bạn đã sửa** | Học từ bản bạn chốt và chỉ áp dụng trong đúng phạm vi. |
+| **Mã trong câu** | Giữ nguyên key, placeholder, tag và escape. |
 
-Skill gồm hướng dẫn và công cụ hỗ trợ, sử dụng model AI bạn đang có. Nó không tự
-trích xuất tài nguyên hay cài bản dịch vào game; bản dịch vẫn cần được biên tập và thử trong game.
+## Dịch theo lượt, lưu như lưu game
 
-## Cài vào Codex
+<p align="center">
+<img src="hinh/luot-dich.png" width="720" alt="Lượt 1 dịch key 1 đến 1.000, giao PATCH và STATE r1. Lượt 2 dịch key 1.001 đến 2.000, giao PATCH và STATE r2. Lượt 3 chỉ cần gõ tiếp, AI nạp STATE r2 rồi dịch tiếp.">
+</p>
 
-Dán yêu cầu sau vào Codex:
+- **PATCH** là bản dịch của lượt đó, đúng định dạng nguồn.
+- **STATE** là bản lưu: đã dịch tới đâu, ai gọi ai thế nào, câu nào còn cần làm rõ.
+- Sửa lại câu đã giao thì AI ghi riêng vào **CORRECTION**, không âm thầm đổi bản cũ.
+
+## Cài đặt
+
+### Cách 1: Codex
+
+Dán yêu cầu này vào Codex:
 
 ```text
 Dùng $skill-installer cài skill từ repository
-https://github.com/minhnhatpham329-cpu/vietgame-localizer
+https://github.com/NhatJiroC/vietgame-localizer
 với đường dẫn skill là vietgame-localizer.
 ```
 
-Hoặc tải repo bằng **Code → Download ZIP**, giải nén và sao chép cả thư mục
-`vietgame-localizer` vào thư mục skill người dùng `~/.agents/skills/`.
-Trên Windows, vị trí này là `%USERPROFILE%\.agents\skills\`.
+<details>
+<summary>Cài bằng tay</summary>
 
-Thư mục được cài phải có `vietgame-localizer/SKILL.md` cùng các thư mục con.
-Giữ nguyên cấu trúc khi sao chép. Nếu chưa thấy skill xuất hiện, khởi động lại Codex.
-Xem [tài liệu OpenAI chính thức về skill](https://learn.chatgpt.com/docs/build-skills).
+<br>
+
+1. Bấm **Code → Download ZIP** rồi giải nén.
+2. Chép cả thư mục `vietgame-localizer` nằm bên trong vào thư mục skill:
+
+| Hệ điều hành | Thư mục skill |
+|---|---|
+| Windows | `%USERPROFILE%\.agents\skills\` |
+| macOS, Linux | `~/.agents/skills/` |
+
+Cài đúng thì sẽ có tệp `skills/vietgame-localizer/SKILL.md`. Chưa thấy skill thì khởi động lại Codex.
+Xem thêm [tài liệu của OpenAI về skill](https://learn.chatgpt.com/docs/build-skills).
+
+</details>
+
+### Cách 2: Khung chat bất kỳ
+
+Không cần cài gì, chỉ cần AI đọc được tệp đính kèm:
+
+1. Tải [bản hướng dẫn một tệp TXT](vietgame-localizer/assets/chat-instructions.txt) rồi đính kèm vào chat.
+2. Gửi kèm tệp nguồn và lời nhắc ở phần dưới, đổi dòng đầu thành `Làm theo hướng dẫn đính kèm để Việt hóa nguồn tôi gửi.`
+3. Giữ lại PATCH và STATE để dịch tiếp.
+
+Kết quả tùy vào khả năng đọc tệp và làm theo hướng dẫn của AI bạn dùng.
 
 ## Bắt đầu dịch
 
-Đính kèm nguồn có key và ngữ cảnh bạn có, rồi dùng yêu cầu như sau:
+Đính kèm tệp nguồn có key, rồi gửi (thay phần trong ngoặc vuông):
 
 ```text
 Dùng $vietgame-localizer để Việt hóa nguồn tôi gửi.
@@ -49,69 +91,92 @@ Xuất PATCH và STATE để tiếp tục lượt sau.
 Quy ước xưng hô/thuật ngữ đã chốt: [nếu có].
 ```
 
-Các mục trong ngoặc vuông là thông tin bạn thay theo dự án. Bạn có thể chọn quy mô
-khác; skill không bắt mỗi lượt phải dịch 1.000 key.
+- **Dịch tiếp:** trong cùng chat, chỉ cần gõ `tiếp`.
+- **Sang chat mới:** mang theo hướng dẫn, tệp nguồn, STATE mới nhất và các tệp mà STATE nhắc tới.
+- **Số key mỗi lượt:** 1.000 chỉ là ví dụ, bạn chọn bao nhiêu cũng được.
 
-Trong cùng chat, nói **“tiếp”** để nối công việc khi nguồn và STATE vẫn truy cập được.
-Khi chuyển chat, mang theo hướng dẫn, nguồn, STATE mới nhất và các file mà STATE dẫn tới.
+## Kiểm lỗi kỹ thuật
 
-## Dùng dưới dạng prompt trong chat
+Có sẵn script Python để bắt lỗi thiếu key, sai thứ tự, mất placeholder hoặc hỏng tag. Script chỉ đọc, không sửa tệp của bạn.
 
-Nếu không cài skill, dùng [bản hướng dẫn TXT tự chứa](vietgame-localizer/assets/chat-instructions.txt):
-
-1. Mở file, sao chép nội dung hoặc đính kèm vào chat mà model có thể đọc.
-2. Gửi nguồn, yêu cầu dịch và quy ước dự án.
-3. Giữ PATCH và STATE để nối lượt; chuyển chat thì cung cấp lại các file cần thiết.
-
-Cách dùng này phụ thuộc khả năng đọc file và làm theo hướng dẫn của model.
-Helper kiểm kỹ thuật chỉ chạy khi môi trường có Python và các script tương ứng.
-
-## Kiểm kỹ thuật tùy chọn
-
-Từ thư mục skill `vietgame-localizer/`, chạy bằng Python 3.10 trở lên:
-
-```bash
-python -B -X utf8 scripts/check_patch.py --source SELECTED_SOURCE.txt --patch PATCH.txt --format idpipe --tokens brace,printf,tags,escapes
-```
-
-`SELECTED_SOURCE.txt` phải là tập key dự kiến của lượt dịch, lấy độc lập từ nguồn.
-Helper hỗ trợ `idpipe` và `jsonl`; chỉ bật nhóm token phù hợp cú pháp dự án.
-Xem [phạm vi và giới hạn của helper](vietgame-localizer/references/technical-checks.md).
-Kiểm kỹ thuật không chứng nhận bản dịch đúng nghĩa hoặc xưng hô.
-
-## Cấu trúc repository
+Ví dụ với nguồn dạng `ID|text`:
 
 ```text
-README.md
-LICENSE
-vietgame-localizer/
-├── SKILL.md
-├── agents/
-├── assets/
-├── references/
-├── scripts/
-└── tests/
+npc_014_01|I did. For <b>you</b>, {player}.
+npc_014_02|Not her. You.
 ```
 
-## Chất lượng và đóng góp
+Bản dịch lỡ đổi `{player}` thành `{Player}` và thiếu một dòng:
 
-V9.2 đã được thử bằng các tình huống tổng hợp và kiểm nối lượt; phản hồi thực tế
-được dùng để cải tiến. Chưa có benchmark độc lập trên nhiều game chứng minh mức
-tăng chất lượng chung. [Cách đánh giá](vietgame-localizer/references/evaluation.md)
-và [căn cứ thiết kế](vietgame-localizer/references/research.md) được lưu trong repo.
+```text
+npc_014_01|Ta đã nhờ rồi. Vì <b>con</b> đấy, {Player}.
+```
 
-Bạn có thể [mở Issue](https://github.com/minhnhatpham329-cpu/vietgame-localizer/issues)
-kèm câu nguồn, ngữ cảnh, bản dịch, cách sửa đề xuất và phiên bản skill/model.
-Ví dụ ngắn đủ tái hiện lỗi sẽ giúp cải tiến nhanh hơn. Hãy chia sẻ repo cho người
-đang Việt hóa game, và Star nếu skill hữu ích với bạn.
+Chạy trong thư mục `vietgame-localizer/`, cần Python 3.10 trở lên:
 
-Để kiểm khi sửa skill, chạy trong `vietgame-localizer/`:
+```bash
+python -B -X utf8 scripts/check_patch.py --source NGUON.txt --patch PATCH.txt --format idpipe --tokens brace,printf,tags,escapes
+```
+
+Script chỉ ra đúng hai lỗi:
+
+```json
+"issues": [
+  { "code": "missing_keys",   "kind": "mismatch", "keys": ["npc_014_02"] },
+  { "code": "token_mismatch", "kind": "mismatch", "key": "npc_014_01", "family": "brace" }
+]
+```
+
+`NGUON.txt` là đúng phần nguồn của lượt đó, không phải cả game. Script hỗ trợ `idpipe` và `jsonl`; xem thêm [phạm vi kiểm](vietgame-localizer/references/technical-checks.md).
+
+## Giới hạn
+
+- Skill là bộ hướng dẫn và công cụ hỗ trợ, chạy trên AI bạn đang dùng. Nó không tự lấy text ra khỏi game hay cài bản dịch vào game.
+- Script chỉ kiểm phần kỹ thuật, không biết câu dịch đúng nghĩa hay đúng xưng hô chưa. Bản dịch vẫn cần người đọc lại và thử trong game.
+- V9.2 đã được thử bằng các tình huống tổng hợp và kiểm nối lượt, nhưng chưa có đánh giá độc lập trên nhiều game.
+
+## Tìm hiểu thêm
+
+| Tài liệu | Nội dung |
+|---|---|
+| [SKILL.md](vietgame-localizer/SKILL.md) | Điểm vào của skill |
+| [Quy trình dịch](vietgame-localizer/references/chat-workflow.md) | Từ khôi phục STATE tới giao bản dịch |
+| [Phân xử nghĩa và câu Việt](vietgame-localizer/references/language-review.md) | Xưng hô, câu mơ hồ, giọng nhân vật |
+| [Ngữ cảnh và trạng thái](vietgame-localizer/references/context-and-state.md) | Nối lượt, nguồn thay đổi, sổ lớn |
+| [Học từ bản sửa](vietgame-localizer/references/learning-from-edits.md) | Dùng lại câu bạn đã chốt |
+| [Căn cứ thiết kế](vietgame-localizer/references/research.md) | Các nghiên cứu tham khảo |
+| [Cách đánh giá](vietgame-localizer/references/evaluation.md) | Kiểm lại khi sửa skill |
+
+<details>
+<summary>Dành cho người muốn sửa skill</summary>
+
+<br>
+
+```text
+vietgame-localizer/
+├── SKILL.md       điểm vào
+├── agents/        cấu hình hiển thị
+├── assets/        bản TXT, mẫu STATE, lời nhắc tiếp lượt
+├── references/    tài liệu quy trình
+├── scripts/       kiểm bản dịch, sinh bản TXT
+└── tests/         kiểm thử cho script
+```
+
+Chạy trong `vietgame-localizer/` trước khi gửi thay đổi:
 
 ```bash
 python -B -X utf8 scripts/build_chat_prompt.py --check
 python -B -X utf8 -m unittest discover -s tests -p "test_*.py"
 ```
 
-Khi sửa tài liệu nguồn, sinh lại bản TXT bằng `scripts/build_chat_prompt.py`.
-Tên trước đây của skill là `game-viethoa-patch-translator`; bản công khai này
-dùng tên `vietgame-localizer`, giữ quy trình dịch V9.2.
+Sửa tài liệu nguồn thì chạy lại `scripts/build_chat_prompt.py` để sinh bản TXT mới, đừng sửa tay bản TXT.
+Tên cũ của skill là `game-viethoa-patch-translator`.
+
+</details>
+
+## Góp ý
+
+Gặp câu dịch sai? [Mở Issue](https://github.com/NhatJiroC/vietgame-localizer/issues) kèm câu nguồn, ngữ cảnh, bản dịch, cách sửa bạn đề xuất và phiên bản skill, AI đang dùng.
+Thấy hữu ích thì cho repo một Star và chia sẻ cho người đang Việt hóa game nhé.
+
+Phát hành theo [giấy phép MIT](LICENSE).
